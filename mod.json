@@ -1,0 +1,58 @@
+{
+  "geode": "5.8.2",
+  "gd": {
+    "windows": "2.2089"
+  },
+  "id": "fallback.music",
+  "name": "Fallback Music",
+  "version": "v1.0.0",
+  "developer": "FallbackMusic",
+  "description": "Plays a selected fallback track when a level music file is missing.",
+  "settings": {
+    "enabled": {
+      "type": "bool",
+      "name": "Enable Fallback Music",
+      "default": true
+    },
+    "fallback-file": {
+      "type": "file",
+      "name": "Fallback audio file",
+      "description": "Choose an audio file stored on your device.",
+      "default": "",
+      "control": {
+        "dialog": "open",
+        "filters": [
+          {
+            "files": [
+              "*.mp3",
+              "*.ogg",
+              "*.wav",
+              "*.flac",
+              "*.aiff",
+              "*.m4a"
+            ],
+            "description": "Audio files"
+          }
+        ]
+      }
+    },
+    "fallback-path": {
+      "type": "string",
+      "name": "Fallback file path (manual)",
+      "description": "Use if the file picker does not work. Full Windows path, e.g. C:\\\\Users\\\\User\\\\Music\\\\song.mp3",
+      "default": ""
+    },
+    "volume": {
+      "type": "float",
+      "name": "Fallback volume",
+      "default": 0.7,
+      "min": 0.0,
+      "max": 1.0,
+      "control": {
+        "slider": true,
+        "arrows": false,
+        "input": false
+      }
+    }
+  }
+}
