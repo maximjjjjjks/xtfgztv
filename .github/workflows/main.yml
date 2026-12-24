@@ -19,14 +19,13 @@ jobs:
         uses: geode-sdk/build-geode-mod@main
         id: build
         with:
-          bindings: geode-sdk/bindings
-          bindings-ref: main
           sdk: given
-          target: Windows
+          target: Win64
+          build-config: Release
 
       - name: Upload compiled mod
         uses: actions/upload-artifact@v4
         with:
           name: FallbackMusic-Windows
-          path: ${{ steps.build.outputs.build-output }}/*.geode
+          path: ${{ steps.build.outputs.build-output }}
           if-no-files-found: error
